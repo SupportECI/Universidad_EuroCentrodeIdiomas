@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-export const TOP_6_FACULTY = [
+const TOP_6_FACULTY = [
   {
     id: "ing-1",
     name: "Mtra. Sarah Jenkins",

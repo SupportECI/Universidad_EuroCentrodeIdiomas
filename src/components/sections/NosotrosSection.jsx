@@ -13,7 +13,6 @@ import {
   Rocket,
   ShieldCheck,
   ChevronRight,
-  BookOpen,
 } from "lucide-react";
 import { INSTITUTION_INFO } from "../../data/curriculumData";
 import heroImg2 from "../../assets/2.jpeg";
@@ -182,6 +181,15 @@ export default function NosotrosSection({ onOpenLeadModal }) {
               <span className="text-[#7e5700] font-bold tracking-wide">
                 Tuxtla Gutiérrez, Chiapas
               </span>
+              {onOpenLeadModal && (
+                <button
+                  onClick={onOpenLeadModal}
+                  className="btn-tactile inline-flex items-center gap-2 px-4 py-2 bg-euro-dark hover:bg-euro-navy text-white rounded-xl text-xs font-semibold shadow-md transition-all cursor-pointer w-fit"
+                >
+                  <span>Solicitar Información Institucional</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-euro-gold" />
+                </button>
+              )}
             </div>
           </div>
 

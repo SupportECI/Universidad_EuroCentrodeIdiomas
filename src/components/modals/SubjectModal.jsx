@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import {
   X,
   ShieldCheck,
-  Award,
   BookOpen,
   Globe2,
   Languages,

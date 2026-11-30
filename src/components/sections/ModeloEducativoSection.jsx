@@ -191,7 +191,7 @@ export default function ModeloEducativoSection({
             >
               <div className="w-full h-full overflow-hidden relative">
                 <img
-                  src="https://lh3.googleusercontent.com/aida/AEtjO1V1R0HSHysu8Kqv_u14YdszTuJfhGwWW7BxU8IjED-03lUDBWh2r2c07lBw2aNErjYTBCn9THZAxCNW18UKgtuSPLwT5-LRUq9Ic-81nZtoocAvqY0nHL-uXuu3GlksnsXqOo4fH4K9lN5l0rOxahl3P45DNnj5slFsYMBmlf05JDRhLkmIPfGjUgc33AzG-EXWqmg1QBquVk2GiVe4S2JE2iAo2FtUtycRecwMs8IO"
+                  src="/videos/poster.jpg"
                   alt="Instalaciones Plantel Bicentenario"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 filter brightness-[0.85]"
                 />

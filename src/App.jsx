@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { Routes, Route, useNavigate, useLocation, Navigate } from "react-router-dom";
 import Header from "./components/common/Header";
 import Footer from "./components/common/Footer";
@@ -12,7 +12,7 @@ import {
   NewsModal,
 } from "./components/modals";
 
-// Home Components
+// Home Components (Eager loaded for immediate first paint)
 import Hero from "./components/home/Hero";
 import QuickFacts from "./components/home/QuickFacts";
 import Competencies from "./components/home/Competencies";
@@ -22,15 +22,26 @@ import EducationalModelTeaser from "./components/home/EducationalModelTeaser";
 import NewsAndAnnouncements from "./components/home/NewsAndAnnouncements";
 import ClosingCTA from "./components/home/ClosingCTA";
 
-// Dedicated Sections
-import NosotrosSection from "./components/sections/NosotrosSection";
-import LicenciaturaSection from "./components/sections/LicenciaturaSection";
-import ModeloEducativoSection from "./components/sections/ModeloEducativoSection";
-import VidaEstudiantilSection from "./components/sections/VidaEstudiantilSection";
-import AdmisionesSection from "./components/sections/AdmisionesSection";
-import ContactoSection from "./components/sections/ContactoSection";
-import GaleriaSection from "./components/sections/GaleriaSection";
-import CentroInvestigacionesSection from "./components/sections/CentroInvestigacionesSection";
+// Dedicated Sections (Lazy loaded for optimal code-splitting and reduced initial bundle)
+const NosotrosSection = lazy(() => import("./components/sections/NosotrosSection"));
+const LicenciaturaSection = lazy(() => import("./components/sections/LicenciaturaSection"));
+const ModeloEducativoSection = lazy(() => import("./components/sections/ModeloEducativoSection"));
+const VidaEstudiantilSection = lazy(() => import("./components/sections/VidaEstudiantilSection"));
+const AdmisionesSection = lazy(() => import("./components/sections/AdmisionesSection"));
+const ContactoSection = lazy(() => import("./components/sections/ContactoSection"));
+const GaleriaSection = lazy(() => import("./components/sections/GaleriaSection"));
+const CentroInvestigacionesSection = lazy(() => import("./components/sections/CentroInvestigacionesSection"));
+
+function RouteLoadingFallback() {
+  return (
+    <div className="w-full min-h-[60vh] flex flex-col items-center justify-center gap-3">
+      <div className="w-9 h-9 border-3 border-euro-gold/30 border-t-euro-gold rounded-full animate-spin" />
+      <span className="text-xs uppercase tracking-widest font-bold text-slate-500 font-mono">
+        Cargando sección...
+      </span>
+    </div>
+  );
+}
 
 import "./App.css";
 
@@ -87,148 +98,150 @@ export default function App() {
 
       {/* 2. Contenido Dinámico por Páginas y Rutas URL con / */}
       <main className="flex-grow w-full">
-        <Routes>
-          {/* Ruta: / (Inicio) */}
-          <Route
-            path="/"
-            element={
-              <div className="flex flex-col w-full animate-fade-in">
-                <Hero
-                  onOpenLeadModal={() => setIsLeadModalOpen(true)}
-                  onNavigate={handleNavigate}
-                />
-                <QuickFacts onNavigate={handleNavigate} />
-                <Competencies onNavigate={handleNavigate} />
-                <CareerOpportunities onNavigate={handleNavigate} />
-                <InstitutionalTrust
-                  onNavigate={handleNavigate}
-                  onOpenLeadModal={() => setIsLeadModalOpen(true)}
-                />
-                <EducationalModelTeaser
-                  onNavigate={handleNavigate}
-                  onOpenVideo={() => setIsVideoModalOpen(true)}
-                />
-                <NewsAndAnnouncements
-                  onNavigate={handleNavigate}
-                  onOpenLeadModal={() => setIsLeadModalOpen(true)}
-                  onSelectNews={(news) => setSelectedNews(news)}
-                />
-                <ClosingCTA
-                  onOpenLeadModal={() => setIsLeadModalOpen(true)}
-                  onNavigate={handleNavigate}
-                />
-              </div>
-            }
-          />
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <Routes>
+            {/* Ruta: / (Inicio) */}
+            <Route
+              path="/"
+              element={
+                <div className="flex flex-col w-full animate-fade-in">
+                  <Hero
+                    onOpenLeadModal={() => setIsLeadModalOpen(true)}
+                    onNavigate={handleNavigate}
+                  />
+                  <QuickFacts onNavigate={handleNavigate} />
+                  <Competencies onNavigate={handleNavigate} />
+                  <CareerOpportunities onNavigate={handleNavigate} />
+                  <InstitutionalTrust
+                    onNavigate={handleNavigate}
+                    onOpenLeadModal={() => setIsLeadModalOpen(true)}
+                  />
+                  <EducationalModelTeaser
+                    onNavigate={handleNavigate}
+                    onOpenVideo={() => setIsVideoModalOpen(true)}
+                  />
+                  <NewsAndAnnouncements
+                    onNavigate={handleNavigate}
+                    onOpenLeadModal={() => setIsLeadModalOpen(true)}
+                    onSelectNews={(news) => setSelectedNews(news)}
+                  />
+                  <ClosingCTA
+                    onOpenLeadModal={() => setIsLeadModalOpen(true)}
+                    onNavigate={handleNavigate}
+                  />
+                </div>
+              }
+            />
 
-          {/* Ruta: /nosotros */}
-          <Route
-            path="/nosotros"
-            element={
-              <div className="animate-fade-in pt-14">
-                <NosotrosSection
-                  onOpenLeadModal={() => setIsLeadModalOpen(true)}
-                />
-              </div>
-            }
-          />
+            {/* Ruta: /nosotros */}
+            <Route
+              path="/nosotros"
+              element={
+                <div className="animate-fade-in pt-14">
+                  <NosotrosSection
+                    onOpenLeadModal={() => setIsLeadModalOpen(true)}
+                  />
+                </div>
+              }
+            />
 
-          {/* Ruta: /licenciatura */}
-          <Route
-            path="/licenciatura"
-            element={
-              <div className="animate-fade-in pt-14">
-                <LicenciaturaSection
-                  onOpenLeadModal={() => setIsLeadModalOpen(true)}
-                  onSelectSubject={(subject) => setSelectedSubject(subject)}
-                />
-              </div>
-            }
-          />
+            {/* Ruta: /licenciatura */}
+            <Route
+              path="/licenciatura"
+              element={
+                <div className="animate-fade-in pt-14">
+                  <LicenciaturaSection
+                    onOpenLeadModal={() => setIsLeadModalOpen(true)}
+                    onSelectSubject={(subject) => setSelectedSubject(subject)}
+                  />
+                </div>
+              }
+            />
 
-          {/* Ruta: /modelo-educativo */}
-          <Route
-            path="/modelo-educativo"
-            element={
-              <div className="animate-fade-in pt-14">
-                <ModeloEducativoSection
-                  onOpenVideo={() => setIsVideoModalOpen(true)}
-                  onOpenLeadModal={() => setIsLeadModalOpen(true)}
-                  onNavigate={handleNavigate}
-                />
-              </div>
-            }
-          />
+            {/* Ruta: /modelo-educativo */}
+            <Route
+              path="/modelo-educativo"
+              element={
+                <div className="animate-fade-in pt-14">
+                  <ModeloEducativoSection
+                    onOpenVideo={() => setIsVideoModalOpen(true)}
+                    onOpenLeadModal={() => setIsLeadModalOpen(true)}
+                    onNavigate={handleNavigate}
+                  />
+                </div>
+              }
+            />
 
-          {/* Ruta: /vida-estudiantil */}
-          <Route
-            path="/vida-estudiantil"
-            element={
-              <div className="animate-fade-in pt-14 pb-20 lg:pb-32">
-                <VidaEstudiantilSection
-                  onOpenLeadModal={() => setIsLeadModalOpen(true)}
-                />
-              </div>
-            }
-          />
+            {/* Ruta: /vida-estudiantil */}
+            <Route
+              path="/vida-estudiantil"
+              element={
+                <div className="animate-fade-in pt-14 pb-20 lg:pb-32">
+                  <VidaEstudiantilSection
+                    onOpenLeadModal={() => setIsLeadModalOpen(true)}
+                  />
+                </div>
+              }
+            />
 
-          {/* Ruta: /galeria */}
-          <Route
-            path="/galeria"
-            element={
-              <div className="animate-fade-in pt-14 pb-20 lg:pb-32">
-                <GaleriaSection
-                  onOpenLeadModal={() => setIsLeadModalOpen(true)}
-                />
-              </div>
-            }
-          />
+            {/* Ruta: /galeria */}
+            <Route
+              path="/galeria"
+              element={
+                <div className="animate-fade-in pt-14 pb-20 lg:pb-32">
+                  <GaleriaSection
+                    onOpenLeadModal={() => setIsLeadModalOpen(true)}
+                  />
+                </div>
+              }
+            />
 
-          {/* Ruta: /admisiones */}
-          <Route
-            path="/admisiones"
-            element={
-              <div className="animate-fade-in pt-14 pb-20 lg:pb-32">
-                <AdmisionesSection
-                  onOpenLeadModal={() => setIsLeadModalOpen(true)}
-                />
-              </div>
-            }
-          />
+            {/* Ruta: /admisiones */}
+            <Route
+              path="/admisiones"
+              element={
+                <div className="animate-fade-in pt-14 pb-20 lg:pb-32">
+                  <AdmisionesSection
+                    onOpenLeadModal={() => setIsLeadModalOpen(true)}
+                  />
+                </div>
+              }
+            />
 
-          {/* Ruta: /contacto */}
-          <Route
-            path="/contacto"
-            element={
-              <div className="animate-fade-in pt-14 pb-8 lg:pb-16">
-                <ContactoSection
-                  onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
-                />
-              </div>
-            }
-          />
+            {/* Ruta: /contacto */}
+            <Route
+              path="/contacto"
+              element={
+                <div className="animate-fade-in pt-14 pb-8 lg:pb-16">
+                  <ContactoSection
+                    onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
+                  />
+                </div>
+              }
+            />
 
-          {/* Ruta: /centro-investigaciones */}
-          <Route
-            path="/centro-investigaciones"
-            element={
-              <div className="animate-fade-in pt-14 pb-20 lg:pb-32">
-                <CentroInvestigacionesSection
-                  onOpenLeadModal={() => setIsLeadModalOpen(true)}
-                />
-              </div>
-            }
-          />
+            {/* Ruta: /centro-investigaciones */}
+            <Route
+              path="/centro-investigaciones"
+              element={
+                <div className="animate-fade-in pt-14 pb-20 lg:pb-32">
+                  <CentroInvestigacionesSection
+                    onOpenLeadModal={() => setIsLeadModalOpen(true)}
+                  />
+                </div>
+              }
+            />
 
-          {/* Alias: /investigaciones */}
-          <Route
-            path="/investigaciones"
-            element={<Navigate to="/centro-investigaciones" replace />}
-          />
+            {/* Alias: /investigaciones */}
+            <Route
+              path="/investigaciones"
+              element={<Navigate to="/centro-investigaciones" replace />}
+            />
 
-          {/* Redirección para cualquier ruta que no coincida */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+            {/* Redirección para cualquier ruta que no coincida */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </main>
 
       {/* 3. Footer Oficial con las 4 Columnas y Leyenda RVOE */}

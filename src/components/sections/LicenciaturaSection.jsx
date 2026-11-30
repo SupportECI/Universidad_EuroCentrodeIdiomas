@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   CheckCircle2,
-  ShieldCheck,
   Filter,
   Globe2,
   Building,
@@ -12,7 +11,6 @@ import {
   CURRICULUM_DATA,
   STUDY_AREAS,
   INSTITUTION_INFO,
-  CERTIFICATIONS_DATA,
   VINCULACION_DATA,
 } from "../../data/curriculumData";
 import { CertificatesModal, VinculacionModal } from "../modals";
