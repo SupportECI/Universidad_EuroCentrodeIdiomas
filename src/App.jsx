@@ -31,6 +31,7 @@ const AdmisionesSection = lazy(() => import("./components/sections/AdmisionesSec
 const ContactoSection = lazy(() => import("./components/sections/ContactoSection"));
 const GaleriaSection = lazy(() => import("./components/sections/GaleriaSection"));
 const CentroInvestigacionesSection = lazy(() => import("./components/sections/CentroInvestigacionesSection"));
+const ReglamentoSection = lazy(() => import("./components/sections/ReglamentoSection"));
 
 function RouteLoadingFallback() {
   return (
@@ -231,6 +232,9 @@ export default function App() {
                 </div>
               }
             />
+
+            {/* Ruta: /reglamento */}
+            <Route path="/reglamento" element={<ReglamentoSection />} />
 
             {/* Alias: /investigaciones */}
             <Route

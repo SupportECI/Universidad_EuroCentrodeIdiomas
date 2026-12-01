@@ -9,6 +9,7 @@ import {
   ArrowUp,
   ChevronRight,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { INSTITUTION_INFO } from "../../data/curriculumData";
 import logoFooter from "../../assets/Logotipo circular con dos estrellas doradas (1).png";
 
@@ -364,6 +365,15 @@ export default function Footer({
                 <span>Aviso Legal</span>
                 <ExternalLink className="w-3 h-3 text-slate-500 group-hover:text-[#e6c15c]" />
               </button>
+            </li>
+            <li>
+              <Link
+                to="/reglamento"
+                className="group flex items-center justify-between text-slate-300 hover:text-[#e6c15c] transition-colors text-left w-full cursor-pointer py-1"
+              >
+                <span>Reglamento Escolar</span>
+                <ChevronRight className="w-3 h-3 text-slate-500 group-hover:text-[#e6c15c]" />
+              </Link>
             </li>
           </ul>
 
