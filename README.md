@@ -2,6 +2,12 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Deploying to Apache/cPanel
+
+Run `npm run build` and upload the **contents** of `dist/` to the domain's document root (for example, `public_html`). The `.htaccess` file in `public/` is copied into `dist/` by Vite and rewrites direct requests for client-side routes, such as `/reglamento`, to `index.html`.
+
+If a direct route still returns the hosting provider's 404 page, verify that `mod_rewrite` is enabled and that `.htaccess` was uploaded to the document root alongside `index.html`.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
